@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المختبر الاقتصادي السعودي | Saudi Economic Lab</title>
+  <meta name="description" content="Interactive allocation simulator for Saudi sector investments: Economic Impact, Keynesian Multiplier, SROI and Opportunity Cost.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80' fill='%23E8B547'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <h1 id="t-title"></h1>
+        <p id="t-subtitle"></p>
+      </div>
+    </div>
+    <button id="langBtn" class="btn ghost lang-btn">English</button>
+  </header>
+
+  <main class="wrap">
+
+    <section class="panel budget-panel">
+      <div class="budget-info">
+        <div class="b-item">
+          <span class="label" id="t-budget"></span>
+          <strong id="budgetTotal"></strong>
+        </div>
+        <div class="b-item">
+          <span class="label" id="t-allocated"></span>
+          <strong id="budgetAllocated"></strong>
+        </div>
+        <div class="b-item">
+          <span class="label" id="t-remaining"></span>
+          <strong id="budgetRemaining"></strong>
+        </div>
+      </div>
+      <div class="stackbar" id="stackBar" title=""></div>
+      <div class="remaining-track"><div id="remainingFill"></div></div>
+      <p id="balanceHint" class="hint"></p>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="control-row">
+        <label for="objectiveSelect" id="t-objectiveLabel"></label>
+        <select id="objectiveSelect">
+          <option value="maximize_weighted_sroi"></option>
+          <option value="maximize_jobs"></option>
+          <option value="maximize_gdp"></option>
+          <option value="minimize_risk"></option>
+        </select>
+        <button id="optimizeBtn" class="btn primary"></button>
+        <button id="normalizeBtn" class="btn"></button>
+        <button id="resetBtn" class="btn ghost"></button>
+      </div>
+    </section>
+
+    <section class="panel stress-panel">
+      <h2 id="t-stressTitle"></h2>
+      <div class="chips" id="stressChips"></div>
+      <p id="scenarioNote" class="hint scenario-note hidden"></p>
+    </section>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <h2 class="sec-title" id="t-sectorsTitle"></h2>
+    <section class="grid sectors-grid" id="sectorsGrid"></section>
+
+    <h2 class="sec-title" id="t-analysisTitle"></h2>
+    <section class="panel analysis-panel">
+      <div class="tabs" id="tabs"></div>
+      <div id="tabContent"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p id="f-methodology"></p>
+    <p id="f-credit"></p>
+    <p class="muted" id="f-updated"></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
